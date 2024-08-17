@@ -1,15 +1,23 @@
 namespace HomeWork29;
 
-public abstract class Goods
+internal class Goods
 {
     public string Name { get; }
+    public int Price { get; }
     public int Weight { get; }
-    public decimal Price { get; }
+    public GoodsQuality Quality { get; }
 
-    protected Goods(string name, int weight, decimal price, double quality)
+    public Goods(string name, int price, int weight, GoodsQuality quality)
     {
         Name = name;
-        Weight = weight;
         Price = price;
+        Weight = weight;
+        Quality = quality;
     }
+}
+
+internal enum GoodsQuality
+{
+    Normal,
+    SlightlySpoiled
 }

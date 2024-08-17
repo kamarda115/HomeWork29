@@ -2,12 +2,10 @@ namespace HomeWork29;
 
 internal class Event
 {
-    public string Name { get; set; }
-    public Action<Trader> AffectTrader { get; set; }
+    public Action<Trader> AffectTrader { get; }
 
     private Event(string name, Action<Trader> affectTrader)
     {
-        Name = name;
         AffectTrader = affectTrader;
     }
 

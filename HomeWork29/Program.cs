@@ -6,6 +6,18 @@ public abstract class Program
     {
         var trader = new Trader("John", 100, 50);
 
+        var goodsList = new List<Goods>
+        {
+            new("Meat", 10, 10, GoodsQuality.Normal),
+            new("Grain", 5, 15, GoodsQuality.SlightlySpoiled),
+            new("Fabric", 20, 5, GoodsQuality.Normal)
+        };
+
+        foreach (var goods in goodsList)
+        {
+            trader.BuyGoods(goods);
+        }
+
         var cities = new List<City>
         {
             new("City A", 60),
@@ -23,7 +35,7 @@ public abstract class Program
         var destinationCity = cities[new Random().Next(cities.Count)];
         Console.WriteLine($"Destination: {destinationCity.Name} ({destinationCity.Distance} leagues away)");
 
-        var traveledDistance = 0;
+        int traveledDistance = 0;
 
         while (traveledDistance < destinationCity.Distance)
         {
