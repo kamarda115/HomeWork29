@@ -15,6 +15,10 @@ internal class Event
         {
             trader.Capacity -= 2;
             Console.WriteLine("It's raining! Your speed is reduced by 2.");
+            foreach (var goods in trader.Inventory)
+            {
+                goods.DegradeQuality();
+            }
         });
     }
 
@@ -40,6 +44,18 @@ internal class Event
             else
             {
                 Console.WriteLine("Bandits attacked, but you have nothing to lose!");
+            }
+        });
+    }
+
+    public static Event CreateTimePassageEvent()
+    {
+        return new Event("Time Passes", trader =>
+        {
+            Console.WriteLine("Time passes... Your goods may degrade.");
+            foreach (var goods in trader.Inventory)
+            {
+                goods.DegradeQuality();
             }
         });
     }

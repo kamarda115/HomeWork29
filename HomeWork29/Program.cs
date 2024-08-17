@@ -29,7 +29,8 @@ public abstract class Program
         {
             Event.CreateRainEvent(),
             Event.CreateSmoothRoadEvent(),
-            Event.CreateBanditsEvent()
+            Event.CreateBanditsEvent(),
+            Event.CreateTimePassageEvent()
         };
 
         var destinationCity = cities[new Random().Next(cities.Count)];
