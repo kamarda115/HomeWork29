@@ -3,7 +3,7 @@ namespace HomeWork29;
 public class Trader
 {
     public string Name { get; set; }
-    public decimal Money { get; set; }
+    private decimal Money { get; set; }
     public int Capacity { get; set; }
     public List<Goods> Inventory { get; set; }
 

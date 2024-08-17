@@ -2,16 +2,14 @@ namespace HomeWork29;
 
 public abstract class Goods
 {
-    public string Name { get; set; }
-    public int Weight { get; set; }
-    public decimal Price { get; set; }
-    public double Quality { get; set; }
+    public string Name { get; }
+    public int Weight { get; }
+    public decimal Price { get; }
 
     protected Goods(string name, int weight, decimal price, double quality)
     {
         Name = name;
         Weight = weight;
         Price = price;
-        Quality = quality;
     }
 }
